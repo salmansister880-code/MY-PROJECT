@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box"></div>
+    <button onclick="startworker()">startworker</button><br>
+    <button onclick="stopworker()">stopworker</button>
+
+
+
+    <script>
+        var w;
+        function startworker(){
+            if (typeof(Worker)!=="undefined"){
+                if(typeof(w)=="undefined"){
+                  w = new Worker("Work.js");
+                }
+                w.onmessage= function(event){
+                    document.getElementById("box").innerHTML=event.data
+                };
+            }
+            else{
+                document.getElementById("box").innerHTML="sorry your browser doesnot support webworkers..."
+            }
+        }
+        function stopworker(){
+            if(w){
+                w.terminate();
+                w = undefined;
+            }
+        }
+    </script>
+</body>
+</html>
